@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tender Radar: find, screen and win tenders and grants</title>
+<meta name="description" content="Tender Radar finds tenders and funding calls for your organisation, screens them with AI against your profile and helps your team write winning proposals. Mac, Windows, iPhone and Android.">
+<meta name="author" content="Orges Cara">
+<meta property="og:title" content="Tender Radar">
+<meta property="og:description" content="Find, screen and win tenders and grants, with your whole team.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--ink:#0f1b2d;--muted:#506079;--line:#e3e8ef;--bg:#f6f8fb;--brand:#0b5cad;--brand2:#0a8f7a;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;background:var(--brand);color:#fff!important;text-decoration:none;font-weight:600;border:0}
+.btn.ghost{background:#fff;color:var(--brand)!important;border:1px solid #bcd0e6}
+.hero{background:linear-gradient(180deg,#eef4fb 0%,#fff 100%);padding:80px 0 64px}
+.hero h1{font-size:46px;line-height:1.12;margin:0 0 18px;max-width:760px;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.pill{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--muted)}
+section{padding:72px 0}
+section.alt{background:var(--bg)}
+h2{font-size:32px;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 36px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--brand2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--brand)}
+.plan h3{margin:0}
+.plan .price{font-size:15px;color:var(--muted);margin:6px 0 16px}
+.plan ul{padding-left:18px;margin:0 0 20px;color:var(--muted);font-size:15px;flex:1}
+.plan li{margin:5px 0}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--muted);margin:10px 0 0}
+.contact{background:var(--ink);color:#fff;border-radius:18px;padding:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact h2{color:#fff}
+.contact p{color:#c3cede;margin:0;max-width:560px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a{color:var(--muted)}
+@media (max-width:720px){.hero h1{font-size:34px}nav a:not(.btn){display:none}section{padding:52px 0}.contact{padding:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt="">Tender Radar</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#teams">For organisations</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn" href="#contact">Request access</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Find the tenders and grants that fit you, before anyone else does.</h1>
+  <p class="lead">Tender Radar watches public procurement portals and funding programmes every day. It screens each call against your organisation's profile with AI and helps your team prepare a strong application.</p>
+  <div class="cta">
+    <a class="btn" href="#contact">Request access</a>
+    <a class="btn ghost" href="#features">See what it does</a>
+  </div>
+  <div class="pills">
+    <span class="pill">Albania Public Procurement Agency</span>
+    <span class="pill">EU Funding &amp; Tenders</span>
+    <span class="pill">TED</span>
+    <span class="pill">World Bank</span>
+    <span class="pill">UNDP</span>
+    <span class="pill">CORDIS</span>
+    <span class="pill">Embassies &amp; foundations</span>
+  </div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>From first notice to finished proposal</h2>
+  <p class="sub">One app that does the searching, the screening and the first draft, so your experts can spend their time on the content that wins.</p>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Your profile, built for you</h3><p>Give Tender Radar your website. The AI reads it and builds your profile: sectors, departments, skills, countries and past work. You only review it.</p></div>
+    <div class="card"><span class="num">2</span><h3>Daily search, worldwide</h3><p>New calls from procurement portals and funders in the Western Balkans, the EU and worldwide, gathered in one list and refreshed automatically.</p></div>
+    <div class="card"><span class="num">3</span><h3>AI screening</h3><p>Every call is scored against your profile. It shows why the call fits, who in your team should lead it, and the deadline, budget and eligibility at a glance.</p></div>
+    <div class="card"><span class="num">4</span><h3>Proposal studio</h3><p>Concept notes, work packages, budgets, logframes and risk tables, drafted from the call and your profile and exported to Word and Excel.</p></div>
+    <div class="card"><span class="num">5</span><h3>Know who wins</h3><p>Briefs on past winners and partners help you choose a consortium and price your offer realistically.</p></div>
+    <div class="card"><span class="num">6</span><h3>Every device</h3><p>Mac and Windows apps, plus iPhone and Android, all signed in to the same account. Updates install by themselves.</p></div>
+  </div>
+</div></section>
+
+<section id="teams" class="alt"><div class="wrap">
+  <span class="tag">Organisation edition</span>
+  <h2>Built for institutions with many departments</h2>
+  <p class="sub">Share one organisation profile with your whole team. Everyone works from the same tenders and the same profile, and the people in charge stay in control.</p>
+  <div class="grid">
+    <div class="card"><h3>Board of admins</h3><p>Several administrators oversee the organisation together. They invite people, assign roles and approve changes.</p></div>
+    <div class="card"><h3>Department heads</h3><p>Each department has one or more heads. They keep their department's skills and keywords current, and their changes go to the board for approval.</p></div>
+    <div class="card"><h3>Invite by email</h3><p>Departments come from your AI-built profile. Type each head's email address and Tender Radar sends the invitations.</p></div>
+    <div class="card"><h3>Sign in with Google</h3><p>Members sign up and sign in with their Google account. They don't need another password.</p></div>
+    <div class="card"><h3>Private by design</h3><p>Shared data is stored in the European Union (Frankfurt). CVs never leave the device where they were added.</p></div>
+    <div class="card"><h3>Your AI, your choice</h3><p>Use the Claude or ChatGPT account your organisation already has. There are no API keys to manage.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="sub">Tender Radar is in early access. Paid plans are coming soon. Early-access organisations keep a founding discount.</p>
+  <div class="plans">
+    <div class="plan"><h3>Individual</h3><div class="price">Price coming soon</div>
+      <ul><li>One profile</li><li>Daily search and AI screening</li><li>Proposal studio</li><li>Mac, Windows and phone</li></ul>
+      <a class="btn ghost" href="#contact">Join early access</a></div>
+    <div class="plan best"><h3>Organisation</h3><div class="price">Price coming soon</div>
+      <ul><li>Everything in Individual</li><li>Shared organisation profile</li><li>Board of admins and department heads</li><li>Invitations and change approval</li><li>Activity overview</li></ul>
+      <a class="btn" href="#contact">Join early access</a></div>
+    <div class="plan"><h3>Institution</h3><div class="price">Tailored offer</div>
+      <ul><li>Several organisations or offices</li><li>Onboarding and training</li><li>Priority support</li><li>Custom sources on request</li></ul>
+      <a class="btn ghost" href="#contact">Talk to us</a></div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap faq">
+  <h2>Questions</h2>
+  <details><summary>Which sources does Tender Radar search?</summary><p>Public procurement and funding sources such as Albania's Public Procurement Agency, the EU Funding &amp; Tenders portal, TED, the World Bank, UNDP and CORDIS, plus the websites of funders, ministries, embassies and international organisations. New sources are added over time.</p></details>
+  <details><summary>Do I need an AI subscription?</summary><p>The AI features use your own Claude or ChatGPT account, signed in once inside the app. The searching works without one.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Profiles and settings stay on your device. Organisation data that you choose to share is stored in the European Union (Frankfurt, Germany). See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+  <details><summary>Can several people manage one organisation?</summary><p>Yes. An organisation has a board of admins with one or more members, and each department can have one or more heads.</p></details>
+  <details><summary>Does Tender Radar guarantee results?</summary><p>No. Tender Radar is an information and drafting tool. Always check every call and every application against the official documents. See the <a href="terms.html">Terms of Use</a>.</p></details>
+</div></section>
+
+<section><div class="wrap">
+  <div class="contact" id="contact">
+    <div><h2>Request early access</h2>
+    <p>Tell us your organisation's name, your country and how many people would use Tender Radar. We will send you the download link and an invitation.</p></div>
+    <a class="btn" href="mailto:org.cara@gmail.com?subject=Tender%20Radar%20early%20access">Email us</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© 2026 Orges Cara. Tender Radar is the intellectual property of Orges Cara. All rights reserved.</div>
+  <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="mailto:org.cara@gmail.com">Contact</a></div>
+</div></footer>
+</body>
+</html>
