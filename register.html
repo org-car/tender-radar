@@ -109,7 +109,7 @@ tr.h td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upperca
 
 <footer><div class="wrap">
   <div>© 2026 Orges Cara. Tender Radar is the intellectual property of Orges Cara. All rights reserved.</div>
-  <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="mailto:org.cara@gmail.com">Contact</a></div>
+  <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="register.html">Register</a></div>
 </div></footer>
 <script src="tr-auth.js"></script>
 <script>
@@ -130,12 +130,12 @@ tr.h td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upperca
     $('form').hidden = r.status !== 'pending'; $('done').hidden = false;
     const t = { pending: ['⏳ Registration received', 'We review every registration by hand. You will receive an email at <b>' + esc(r.email) + '</b> with your download links once it is accepted. You can still correct your details below.'],
                 accepted: ['✅ Your registration was accepted', 'Check your email (<b>' + esc(r.email) + '</b>) for the welcome message with your download links. Then sign in to Tender Radar with this same address.'],
-                declined: ['Registration not accepted', 'If you think this is a mistake, write to us at <a href="mailto:org.cara@gmail.com">org.cara@gmail.com</a>.'] }[r.status];
+                declined: ['Registration not accepted', 'Thank you for your interest in Tender Radar.'] }[r.status];
     $('done').innerHTML = '<div class="status"><h3 style="margin:0 0 6px">' + t[0] + '</h3><p class="msg" style="margin:0">' + t[1] + '</p></div>';
   };
   let mine;
   try { mine = await TR.get('registrations', 'select=*'); }
-  catch (x) { $('back').textContent = 'Registrations open soon. Please come back in a little while, or write to org.cara@gmail.com.'; return; }
+  catch (x) { $('back').textContent = 'Registrations open soon. Please come back in a little while.'; return; }
   $('form').hidden = false;
   if (mine && mine[0]) { const r = mine[0]; [['nm', 'name'], ['org', 'org_name'], ['job', 'job'], ['ct', 'country'], ['nt', 'note']].forEach(([i, k]) => $(i).value = r[k] || ''); $('tos').checked = true; show(r); }
   else { const m = u.user_metadata || {}; $('nm').value = m.full_name || m.name || ''; }
