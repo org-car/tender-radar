@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registrations – Tender Radar</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Orges Cara">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--ink:#0f1b2d;--muted:#506079;--line:#e3e8ef;--bg:#f6f8fb;--brand:#0b5cad;--brand2:#0a8f7a;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;background:var(--brand);color:#fff!important;text-decoration:none;font-weight:600;border:0}
+.btn.ghost{background:#fff;color:var(--brand)!important;border:1px solid #bcd0e6}
+.hero{background:linear-gradient(180deg,#eef4fb 0%,#fff 100%);padding:80px 0 64px}
+.hero h1{font-size:46px;line-height:1.12;margin:0 0 18px;max-width:760px;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.pill{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--muted)}
+section{padding:72px 0}
+section.alt{background:var(--bg)}
+h2{font-size:32px;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 36px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--brand2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--brand)}
+.plan h3{margin:0}
+.plan .price{font-size:15px;color:var(--muted);margin:6px 0 16px}
+.plan ul{padding-left:18px;margin:0 0 20px;color:var(--muted);font-size:15px;flex:1}
+.plan li{margin:5px 0}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--muted);margin:10px 0 0}
+.contact{background:var(--ink);color:#fff;border-radius:18px;padding:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.contact h2{color:#fff}
+.contact p{color:#c3cede;margin:0;max-width:560px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a{color:var(--muted)}
+@media (max-width:720px){.hero h1{font-size:34px}nav a:not(.btn){display:none}section{padding:52px 0}.contact{padding:28px}}
+
+.box{max-width:620px;margin:48px auto;padding:0 24px}
+.box .card{padding:30px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;font:inherit;padding:11px 12px;border:1px solid #c9d4e2;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:22px 0}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border-radius:10px;border:1px solid #c9d4e2;background:#fff;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.gbtn:hover{background:#f6f8fb}
+button.btn{cursor:pointer;font-size:15px}
+.msg{font-size:14px;color:var(--muted)}.err{color:#b42318}.ok{color:#067647}
+.status{border-radius:12px;padding:18px;background:#eef4fb;margin-top:6px}
+.small{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+tr.h td{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-top:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:#eef4fb;color:var(--brand)}
+.badge.ok{background:#e7f6ee;color:#067647}.badge.no{background:#fdeceb;color:#b42318}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt="">Tender Radar</a>
+  <nav><a href="./#features">Features</a><a href="./#faq">FAQ</a></nav>
+</div></header>
+
+<div class="box" style="max-width:1080px"><div class="card">
+<h2>📝 Registrations</h2>
+<p class="msg" style="margin:0 0 18px">Only the creator of Tender Radar can see this page. When you accept someone, your Tender Radar app emails them a welcome with their download links (within a few minutes, while it runs on your computer).</p>
+<div id="back" class="msg err"></div>
+<div id="signin" hidden>
+  <button class="gbtn" id="g" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>
+  <div class="or">or with any email address</div>
+  <label for="em">Your email address</label><input id="em" type="email" autocomplete="email" placeholder="name@organisation.org">
+  <div class="row"><button class="btn" id="send" type="button">Email me a sign-in link</button><span id="smsg" class="msg"></span></div>
+  <p class="small" style="margin-top:14px">The link proves the address is yours. Open it on this device; it works for one hour.</p>
+</div>
+<div id="list" hidden></div>
+</div></div>
+
+<footer><div class="wrap">
+  <div>© 2026 Orges Cara. Tender Radar is the intellectual property of Orges Cara. All rights reserved.</div>
+  <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="mailto:org.cara@gmail.com">Contact</a></div>
+</div></footer>
+<script src="tr-auth.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  if (TR.backError) $('back').textContent = TR.backError;
+  $('g').onclick = () => TR.google();
+  $('send').onclick = async () => { $('send').disabled = true; try { await TR.emailLink($('em').value.trim()); $('smsg').innerHTML = '<span class="ok">✓ Check your inbox.</span>'; } catch (x) { $('send').disabled = false; $('smsg').innerHTML = '<span class="err">' + esc(x.message) + '</span>'; } };
+  if (!TR.signedIn()) { $('signin').hidden = false; return; }
+  let u; try { u = await TR.user(); } catch (x) { $('signin').hidden = false; $('back').textContent = 'Your sign-in expired: sign in again.'; return; }
+  const admin = await TR.rpc('is_app_admin').catch(() => false);
+  $('list').hidden = false;
+  if (admin !== true) { $('list').innerHTML = '<p class="msg">This page is only for the creator of Tender Radar. You are signed in as <b>' + esc(u.email) + '</b> · <a href="#" id="out">sign out</a></p>'; $('out').onclick = e => { e.preventDefault(); TR.signOut(); }; return; }
+  const how = { google: 'Google', azure: 'Microsoft', 'email link': 'email link' };
+  async function load() {
+    let rows; try { rows = await TR.get('registrations', 'select=*&order=created_at.desc&limit=300'); } catch (x) { $('back').textContent = 'The server is not ready for registrations yet (' + x.message + ').'; return; }
+    const wait = rows.filter(r => r.status === 'pending'), done = rows.filter(r => r.status !== 'pending');
+    const row = r => '<tr><td><b>' + esc(r.name || '–') + '</b><div class="small">' + esc(r.email) + ' · ✓ ' + esc(how[r.provider] || r.provider) + '</div></td><td>' + esc(r.org_name) + '<div class="small">' + esc([r.job, r.country].filter(Boolean).join(' · ')) + '</div></td><td class="small" style="max-width:280px">' + esc(r.note) + '</td><td class="small">' + new Date(r.created_at).toLocaleDateString() + '</td><td>' +
+      (r.status === 'pending' ? '<div class="row" style="margin:0"><button class="btn" data-a="' + esc(r.id) + '">Accept</button><button class="btn ghost" data-d="' + esc(r.id) + '">Decline</button></div>'
+        : r.status === 'accepted' ? '<span class="badge ok">Accepted</span><div class="small">' + (r.emailed_at ? '✉️ Welcome email sent ' + new Date(r.emailed_at).toLocaleDateString() : '✉️ The email goes out from your Tender Radar app') + '</div>' : '<span class="badge no">Declined</span>') + '</td></tr>';
+    const head = '<tr class="h"><td>Person</td><td>Organisation</td><td>Message</td><td>Registered</td><td></td></tr>';
+    $('list').innerHTML = '<p class="msg">Signed in as <b>' + esc(u.email) + '</b> · <a href="#" id="out">sign out</a> <span id="amsg"></span></p>' +
+      '<h3>Waiting (' + wait.length + ')</h3>' + (wait.length ? '<table>' + head + wait.map(row).join('') + '</table>' : '<p class="msg">No one is waiting.</p>') +
+      (done.length ? '<h3 style="margin-top:28px">Answered (' + done.length + ')</h3><table>' + head + done.map(row).join('') + '</table>' : '');
+    $('out').onclick = e => { e.preventDefault(); TR.signOut(); };
+    const go = async (b, ok) => {
+      if (!ok && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure? Decline'; return; }
+      b.disabled = true;
+      try { await TR.rpc('decide_registration', { r: b.dataset.a || b.dataset.d, ok }); await load(); $('amsg').innerHTML = '· <span class="ok">' + (ok ? '✓ Accepted. Your Tender Radar app sends the welcome email.' : 'Declined.') + '</span>'; }
+      catch (x) { b.disabled = false; $('amsg').innerHTML = '· <span class="err">' + esc(x.message) + '</span>'; }
+    };
+    document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => go(b, true));
+    document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => go(b, false));
+  }
+  load();
+})();
+</script>
+</body>
+</html>
