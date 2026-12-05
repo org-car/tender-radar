@@ -120,7 +120,13 @@ tr.h td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upperca
       (r.status === 'pending' ? '<div class="row" style="margin:0"><button class="btn" data-a="' + esc(r.id) + '">Accept</button><button class="btn ghost" data-d="' + esc(r.id) + '">Decline</button></div>'
         : r.status === 'accepted' ? '<span class="badge ok">Accepted</span><div class="small">' + (r.emailed_at ? '✉️ Welcome email sent ' + new Date(r.emailed_at).toLocaleDateString() : '✉️ The email goes out from your Tender Radar app') + '</div>' : '<span class="badge no">Declined</span>') + '</td></tr>';
     const head = '<tr class="h"><td>Person</td><td>Organisation</td><td>Message</td><td>Registered</td><td></td></tr>';
+    // invitations that people in the organisations asked for (once the server has them)
+    let inv = null; try { inv = await TR.get('invites', 'approval=eq.pending&accepted_at=is.null&select=id,email,name,role,created_at,inviter_name,orgs(name)&order=created_at.asc&limit=300'); } catch (x) { inv = null; }
+    const ROLES = { head: 'Board of admins', admin: 'Board of admins', dept_head: 'Head of department', member: 'Member' };
+    const irow = i => '<tr><td><b>' + esc(i.email) + '</b>' + (i.name ? '<div class="small">' + esc(i.name) + '</div>' : '') + '</td><td>' + esc((i.orgs || {}).name || '') + '<div class="small">asked by ' + esc(i.inviter_name || '–') + '</div></td><td class="small">' + esc(ROLES[i.role] || i.role) + '</td><td class="small">' + new Date(i.created_at).toLocaleDateString() + '</td><td><div class="row" style="margin:0"><button class="btn" data-ia="' + esc(i.id) + '">Approve</button><button class="btn ghost" data-id="' + esc(i.id) + '">Decline</button></div></td></tr>';
+    const ihead = '<tr class="h"><td>Invited person</td><td>Organisation</td><td>Role</td><td>Asked</td><td></td></tr>';
     $('list').innerHTML = '<p class="msg">Signed in as <b>' + esc(u.email) + '</b> · <a href="#" id="out">sign out</a> <span id="amsg"></span></p>' +
+      (inv ? '<h2 style="margin-top:8px">✉️ Invitations to approve (' + inv.length + ')</h2><p class="small">People in the organisations ask to invite colleagues. When you approve, your Tender Radar app emails the invited person the install links and their code from the Tender Radar address.</p>' + (inv.length ? '<table>' + ihead + inv.map(irow).join('') + '</table>' : '<p class="msg">No invitations waiting.</p>') + '<h2 style="margin-top:32px">📝 Registrations</h2>' : '') +
       '<h3>Waiting (' + wait.length + ')</h3>' + (wait.length ? '<table>' + head + wait.map(row).join('') + '</table>' : '<p class="msg">No one is waiting.</p>') +
       (done.length ? '<h3 style="margin-top:28px">Answered (' + done.length + ')</h3><table>' + head + done.map(row).join('') + '</table>' : '');
     $('out').onclick = e => { e.preventDefault(); TR.signOut(); };
@@ -132,6 +138,14 @@ tr.h td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upperca
     };
     document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => go(b, true));
     document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => go(b, false));
+    const igo = async (b, ok) => {
+      if (!ok && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure? Decline'; return; }
+      b.disabled = true;
+      try { await TR.rpc('decide_invite', { r: b.dataset.ia || b.dataset.id, ok }); await load(); $('amsg').innerHTML = '· <span class="ok">' + (ok ? '✓ Approved. Your Tender Radar app emails the invitation.' : 'Declined.') + '</span>'; }
+      catch (x) { b.disabled = false; $('amsg').innerHTML = '· <span class="err">' + esc(x.message) + '</span>'; }
+    };
+    document.querySelectorAll('[data-ia]').forEach(b => b.onclick = () => igo(b, true));
+    document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => igo(b, false));
   }
   load();
 })();
