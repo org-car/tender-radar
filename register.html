@@ -111,9 +111,30 @@ tr.h td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upperca
   <div>© 2026 Orges Cara. Tender Radar is the intellectual property of Orges Cara. All rights reserved.</div>
   <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="register.html">Register</a></div>
 </div></footer>
+<script>
+// The Tender Radar app on a phone signed in with Google / Microsoft in this browser: show the code to paste in the app
+// (it alone holds the secret that turns this code into a sign-in, so the code is useless to anyone else).
+(() => {
+  const q = new URLSearchParams(location.search), code = q.get('code'), err = q.get('error_description');
+  if (!code && !(err && !location.hash)) return;
+  window.TR_APP_CODE = true;
+  history.replaceState(null, '', location.pathname);
+  const box = document.querySelector('.box .card');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  box.innerHTML = code ? `<h2 style="margin-top:0">Almost done</h2>
+    <p>Copy this code, go back to the <b>Tender Radar app</b> and paste it in the box under the sign-in button.</p>
+    <div id="appcode" style="font:600 18px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);user-select:all">${esc(code)}</div>
+    <p style="margin-top:14px"><button class="btn" id="copy">Copy the code</button> <span id="cmsg" style="color:var(--muted)"></span></p>
+    <p style="color:var(--muted);font-size:14px">The code works once, for a few minutes, and only in the app that asked for it.</p>`
+    : `<h2 style="margin-top:0">The sign-in didn't finish</h2><p>${esc(err)}</p><p>Go back to the Tender Radar app and press the button again.</p>`;
+  const c = document.getElementById('copy');
+  if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(code); document.getElementById('cmsg').textContent = '✓ Copied – now paste it in the app'; } catch (e) { document.getElementById('cmsg').textContent = 'Select the code above and copy it.'; } };
+})();
+</script>
 <script src="tr-auth.js"></script>
 <script>
 (async () => {
+  if (window.TR_APP_CODE) return;
   const $ = id => document.getElementById(id);
   if (TR.backError) $('back').textContent = TR.backError;
   $('g').onclick = () => TR.google();
