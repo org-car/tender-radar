@@ -129,6 +129,12 @@ h2{font-size:38px;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
 footer{padding:34px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
 footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
+/* promo video */
+#video .player{position:relative;max-width:980px;margin:28px auto 0;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(2,8,23,.35);background:#0b1730;aspect-ratio:16/9}
+#video video{display:block;width:100%;height:100%}
+#video .langs{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+#video .langs button{font:inherit;font-weight:650;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;cursor:pointer}
+#video .langs button[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
 @media (max-width:980px){.hero .wrap,.split{grid-template-columns:1fr}.stage{justify-self:center;max-width:440px}.steps{grid-template-columns:1fr 1fr}.grid,.team,.plans{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.hero{padding:120px 0 64px}.hero h1{font-size:38px}h2{font-size:30px}nav a:not(.btn){display:none}section{padding:64px 0}.steps,.grid,.team,.plans{grid-template-columns:1fr}.final{padding:40px 22px}.trust{gap:18px;grid-template-columns:repeat(3,1fr)}}
@@ -139,6 +145,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 <header id="top"><div class="wrap">
   <a class="brand" href="./"><img src="logo.png" alt="">Tender Radar</a>
   <nav>
+    <a href="#video">Video</a>
     <a href="#how">How it works</a>
     <a href="#features">Features</a>
     <a href="#studio">Proposal studio</a>
@@ -179,6 +186,20 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <span class="src">EU Funding &amp; Tenders</span><span class="src">TED – EU public tenders</span><span class="src">World Bank</span><span class="src">UNDP</span><span class="src">African Development Bank</span><span class="src">GIZ</span><span class="src">CORDIS – EU research projects</span><span class="src">grants.gov</span><span class="src">Albania – APP bulletin</span><span class="src">North Macedonia – e-nabavki</span><span class="src">Italy – ANAC &amp; regional calls</span><span class="src">Spain · France · Germany · Netherlands</span><span class="src">Greece · Portugal · Poland · UK · Ukraine</span><span class="src">Canada · Kenya · South Africa · Brazil</span><span class="src">Embassies &amp; foundations</span><span class="src">Ministries &amp; agencies</span>
   <span class="src">EU Funding &amp; Tenders</span><span class="src">TED – EU public tenders</span><span class="src">World Bank</span><span class="src">UNDP</span><span class="src">African Development Bank</span><span class="src">GIZ</span><span class="src">CORDIS – EU research projects</span><span class="src">grants.gov</span><span class="src">Albania – APP bulletin</span><span class="src">North Macedonia – e-nabavki</span><span class="src">Italy – ANAC &amp; regional calls</span><span class="src">Spain · France · Germany · Netherlands</span><span class="src">Greece · Portugal · Poland · UK · Ukraine</span><span class="src">Canada · Kenya · South Africa · Brazil</span><span class="src">Embassies &amp; foundations</span><span class="src">Ministries &amp; agencies</span>
 </div></div>
+
+<section id="video"><div class="wrap">
+  <div class="center reveal"><div class="kicker">Watch</div><h2>Tender Radar in one minute</h2>
+  <p class="sub">From thousands of open calls to the few that fit you, then a decision, a team plan and a first draft.</p></div>
+  <div class="player reveal">
+    <video id="promo" controls playsinline preload="metadata" poster="video/poster.jpg">
+      <source src="video/TenderRadar-promo-en.mp4" type="video/mp4">
+      <track kind="subtitles" srclang="en" label="English" src="video/TenderRadar-promo-en.vtt" default>
+    </video>
+  </div>
+  <div class="langs" role="group" aria-label="Language of the video">
+    <button data-vl="en" aria-pressed="true">English</button><button data-vl="it" aria-pressed="false">Italiano</button><button data-vl="fr" aria-pressed="false">Français</button><button data-vl="es" aria-pressed="false">Español</button>
+  </div>
+</div></section>
 
 <section id="how"><div class="wrap">
   <div class="center reveal"><div class="kicker">How it works</div><h2>From first notice to finished proposal</h2>
@@ -294,6 +315,15 @@ const solid = () => hd.classList.toggle('solid', scrollY > 30);
 addEventListener('scroll', solid, { passive: true }); solid();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+// promo video: switch language (video + subtitles), keep playing if it was
+document.querySelectorAll('#video [data-vl]').forEach(b => b.onclick = () => {
+  const v = document.getElementById('promo'), l = b.dataset.vl, names = {en: 'English', it: 'Italiano', fr: 'Français', es: 'Español'}, playing = !v.paused;
+  v.innerHTML = `<source src="video/TenderRadar-promo-${l}.mp4" type="video/mp4"><track kind="subtitles" srclang="${l}" label="${names[l]}" src="video/TenderRadar-promo-${l}.vtt" default>`;
+  v.load(); if (playing) v.play();
+  document.querySelectorAll('#video [data-vl]').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+(() => { const l = (navigator.language || 'en').slice(0, 2); const b = document.querySelector(`#video [data-vl="${l}"]`); if (b && l !== 'en') b.click(); })();
 </script>
 </body>
 </html>
