@@ -1,3 +1,7 @@
 [
- {"num": 1, "min": "1:40", "title": "Getting started", "sub": "Set up Tender Radar in two minutes"}
+ {"num": 1, "min": "1:40", "title": "Getting started", "sub": "Set up Tender Radar in two minutes"},
+ {"num": 2, "min": "1:52", "title": "Finding calls", "sub": "Search, filters and your shortlist"},
+ {"num": 3, "min": "1:54", "title": "Understanding a call", "sub": "Score, reasons, who can apply, what to prepare"},
+ {"num": 4, "min": "1:28", "title": "Departments and people", "sub": "Send every call to the team that fits it"},
+ {"num": 5, "min": "1:35", "title": "Today and your applications", "sub": "Decide in one click, never miss a deadline"}
 ]
