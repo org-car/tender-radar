@@ -135,6 +135,13 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 #video .langs{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 #video .langs button{font:inherit;font-weight:650;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;cursor:pointer}
 #video .langs button[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+/* tutorials */
+#tutorials .tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
+#tutorials .tcard{font:inherit;text-align:left;cursor:pointer;border-radius:16px;padding:16px 18px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.04);color:inherit}
+#tutorials .tcard b{display:block;font-size:17px;margin:2px 0 4px}#tutorials .tcard small{opacity:.7}
+#tutorials .tcard[aria-pressed=true]{border-color:var(--brand2);box-shadow:0 0 0 2px var(--brand2) inset}
+#tutorials .player{position:relative;max-width:980px;margin:26px auto 0;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(2,8,23,.35);background:#0b1730;aspect-ratio:16/9}
+#tutorials video{display:block;width:100%;height:100%}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
 @media (max-width:980px){.hero .wrap,.split{grid-template-columns:1fr}.stage{justify-self:center;max-width:440px}.steps{grid-template-columns:1fr 1fr}.grid,.team,.plans{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.hero{padding:120px 0 64px}.hero h1{font-size:38px}h2{font-size:30px}nav a:not(.btn){display:none}section{padding:64px 0}.steps,.grid,.team,.plans{grid-template-columns:1fr}.final{padding:40px 22px}.trust{gap:18px;grid-template-columns:repeat(3,1fr)}}
@@ -146,6 +153,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <a class="brand" href="./"><img src="logo.png" alt="">Tender Radar</a>
   <nav>
     <a href="#video">Video</a>
+    <a href="#tutorials">Tutorials</a>
     <a href="#how">How it works</a>
     <a href="#features">Features</a>
     <a href="#studio">Proposal studio</a>
@@ -199,6 +207,13 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <div class="langs" role="group" aria-label="Language of the video">
     <button data-vl="en" aria-pressed="true">English</button><button data-vl="it" aria-pressed="false">Italiano</button><button data-vl="fr" aria-pressed="false">Français</button><button data-vl="es" aria-pressed="false">Español</button>
   </div>
+</div></section>
+
+<section id="tutorials" class="alt"><div class="wrap">
+  <div class="center reveal"><div class="kicker">Learn</div><h2>Step-by-step tutorials</h2>
+  <p class="sub">Short narrated videos, one topic each. The video language follows the buttons above.</p></div>
+  <div class="player reveal"><video id="tut" controls playsinline preload="none" poster="video/tutorial-1.jpg"></video></div>
+  <div class="tlist" id="tlist"></div>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -324,6 +339,23 @@ document.querySelectorAll('#video [data-vl]').forEach(b => b.onclick = () => {
   document.querySelectorAll('#video [data-vl]').forEach(x => x.setAttribute('aria-pressed', x === b));
 });
 (() => { const l = (navigator.language || 'en').slice(0, 2); const b = document.querySelector(`#video [data-vl="${l}"]`); if (b && l !== 'en') b.click(); })();
+
+// tutorials: list from video/tutorials.json, same language as the promo video buttons
+(async () => {
+  let list = []; try { list = await (await fetch('video/tutorials.json', { cache: 'no-cache' })).json(); } catch (e) {}
+  const box = document.getElementById('tlist'), v = document.getElementById('tut'), names = {en: 'English', it: 'Italiano', fr: 'Français', es: 'Español'};
+  const lang = () => (document.querySelector('#video [aria-pressed=true]') || {}).dataset?.vl || 'en';
+  let cur = list[0];
+  const load = (t, play) => { cur = t; const l = lang();
+    v.poster = `video/tutorial-${t.num}.jpg`;
+    v.innerHTML = `<source src="video/TenderRadar-tutorial-${t.num}-${l}.mp4" type="video/mp4"><track kind="subtitles" srclang="${l}" label="${names[l]}" src="video/TenderRadar-tutorial-${t.num}-${l}.vtt" default>`;
+    v.load(); if (play) v.play();
+    box.querySelectorAll('.tcard').forEach(c => c.setAttribute('aria-pressed', c.dataset.n == t.num)); };
+  box.innerHTML = list.map(t => `<button class="tcard" data-n="${t.num}"><small>Tutorial ${t.num} · ${t.min}</small><b>${t.title}</b><small>${t.sub}</small></button>`).join('');
+  box.querySelectorAll('.tcard').forEach(c => c.onclick = () => load(list.find(t => t.num == c.dataset.n), true));
+  if (!list.length) document.getElementById('tutorials').hidden = true; else load(cur, false);
+  document.querySelectorAll('#video [data-vl]').forEach(b => b.addEventListener('click', () => cur && load(cur, !v.paused)));
+})();
 </script>
 </body>
 </html>
