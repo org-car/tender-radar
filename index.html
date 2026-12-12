@@ -115,6 +115,8 @@ h2{font-size:38px;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
 .plan h3{margin:0;font-size:20px}.plan .price{color:var(--muted);margin:6px 0 18px}
 .plan .free{display:inline-block;align-self:flex-start;font-size:12px;font-weight:750;color:#047857;background:#d1fae5;padding:3px 10px;border-radius:99px;margin-top:10px}
 .plan .amt{font-size:30px;font-weight:800;color:var(--ink,#0f172a);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(100,116,139,.6)}.plan .per{font-size:14px}.plan .note{display:block;font-size:13px;margin-top:2px}
+.billing{display:inline-flex;gap:4px;background:#eef2f7;border-radius:99px;padding:4px;margin-top:18px}.billing button{border:0;background:none;font:inherit;font-weight:650;font-size:14px;padding:8px 16px;border-radius:99px;cursor:pointer;color:var(--muted)}.billing button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.12)}.billing em{font-style:normal;font-size:11px;font-weight:750;color:#047857;background:#d1fae5;padding:2px 7px;border-radius:99px;margin-left:4px}
+.founding{max-width:640px;margin:14px auto 36px;font-size:14px;color:var(--muted);background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 16px}
 .pricenote{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
 .plan ul{padding-left:0;list-style:none;margin:0 0 24px;color:var(--muted);font-size:15px;flex:1}
 .plan li{padding:6px 0 6px 26px;position:relative}.plan li::before{content:"✓";position:absolute;left:0;color:var(--brand2);font-weight:900}
@@ -290,15 +292,17 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 
 <section id="pricing"><div class="wrap">
   <div class="center reveal"><div class="kicker">Pricing</div><h2>Free during early access</h2>
-  <p class="sub">Right now everything is <b>free</b> while Tender Radar is in early access. The prices below are the suggested prices for after early access. Organisations that join early keep a founding discount.</p></div>
+  <p class="sub">Right now everything is <b>free</b> while Tender Radar is in early access. The prices below are the suggested prices for after early access. Pay monthly, or yearly and get <b>2 months free</b>.</p>
+  <div class="billing" role="group" aria-label="Billing period"><button type="button" class="on" data-bill="m">Monthly</button><button type="button" data-bill="y">Yearly <em>2 months free</em></button></div>
+  <div class="founding"><b>Founding members:</b> register during early access and your price is locked for as long as you stay subscribed.</div></div>
   <div class="plans">
-    <div class="plan reveal"><h3>Individual</h3><span class="free">Free now · early access</span><div class="price"><span class="amt">€19.99</span> <span class="per">/ month</span><span class="note">Suggested price after early access</span></div>
+    <div class="plan reveal"><h3>Individual</h3><span class="free">Free now · early access</span><div class="price"><span class="amt" data-m="€19.99" data-y="€199.90">€19.99</span> <span class="per" data-m="/ month" data-y="/ year (€16.66 a month)">/ month</span><span class="note">Suggested price after early access</span></div>
       <ul><li>One profile</li><li>Daily search and AI screening</li><li>Proposal studio</li><li>Mac, Windows and phone</li></ul>
       <a class="btn light" href="register.html">Join early access</a></div>
-    <div class="plan best reveal"><h3>Organisation</h3><span class="free">Free now · early access</span><div class="price"><span class="amt">€49.99</span> <span class="per">/ month, up to 3 users</span><span class="note">Suggested price after early access</span></div>
+    <div class="plan best reveal"><h3>Organisation</h3><span class="free">Free now · early access</span><div class="price"><span class="amt" data-m="€49.99" data-y="€499.90">€49.99</span> <span class="per" data-m="/ month, up to 3 users" data-y="/ year, up to 3 users (€41.66 a month)">/ month, up to 3 users</span><span class="note">Suggested price after early access</span></div>
       <ul><li>Everything in Individual</li><li>Shared organisation profile</li><li>Board of admins and department heads</li><li>Team review of proposals</li><li>Invitations and change approval</li></ul>
       <a class="btn" href="register.html">Join early access</a></div>
-    <div class="plan reveal"><h3>Institution</h3><span class="free">Free now · early access</span><div class="price"><span class="amt">€250</span> <span class="per">/ month</span><span class="note">Suggested price after early access · open for discussion</span></div>
+    <div class="plan reveal"><h3>Institution</h3><span class="free">Free now · early access</span><div class="price"><span class="amt" data-m="€250" data-y="€2,500">€250</span> <span class="per" data-m="/ month" data-y="/ year (€208.33 a month)">/ month</span><span class="note">Suggested price after early access · open for discussion</span></div>
       <ul><li>Several organisations or offices</li><li>Onboarding and training</li><li>Priority support</li><li>Custom sources on request</li></ul>
       <a class="btn light" href="register.html">Talk to us</a></div>
   </div>
@@ -329,6 +333,8 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
   <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="register.html">Register</a></div>
 </div></footer>
 <script>
+document.querySelectorAll(".billing button").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.bill;document.querySelectorAll(".billing button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("#pricing [data-m]").forEach(e=>e.textContent=e.dataset[k]);}));
+
 const hd = document.getElementById('top');
 const solid = () => hd.classList.toggle('solid', scrollY > 30);
 addEventListener('scroll', solid, { passive: true }); solid();
